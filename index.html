@@ -179,20 +179,6 @@
             transform: translateY(-2px);
         }
         
-        .ad-container {
-            text-align: center;
-            margin: 2rem 0;
-            padding: 1rem;
-            background: #f5f5f5;
-            border-radius: 10px;
-        }
-        
-        .ad-label {
-            font-size: 0.75rem;
-            color: #999;
-            margin-bottom: 0.5rem;
-        }
-        
         .main-content {
             background: white;
             border-radius: 30px 30px 0 0;
@@ -212,70 +198,6 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-        }
-        
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .card {
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            border-radius: 20px;
-            padding: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
-        
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
-        }
-        
-        .card-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: #333;
-        }
-        
-        .card p {
-            color: #666;
-            margin-bottom: 1.5rem;
-        }
-        
-        .card-link {
-            display: inline-block;
-            padding: 0.75rem 1.5rem;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: transform 0.3s;
-        }
-        
-        .card-link:hover {
-            transform: translateY(-2px);
-        }
-        
-        .tools-category {
-            margin-bottom: 4rem;
-        }
-        
-        .category-title {
-            font-size: 1.8rem;
-            margin-bottom: 2rem;
-            color: #667eea;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 0.5rem;
         }
         
         .filter-container {
@@ -379,11 +301,6 @@
             color: #333;
         }
         
-        .badge-trending {
-            background: #ff6b6b;
-            color: white;
-        }
-        
         .load-more {
             text-align: center;
             margin: 2rem 0;
@@ -402,7 +319,7 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
         
-        .load-more-btn:hover {
+        .load-more-btn:hover:not(:disabled) {
             transform: translateY(-3px);
             box-shadow: 0 6px 25px rgba(0,0,0,0.3);
         }
@@ -437,6 +354,10 @@
             color: #667eea;
         }
         
+        .hidden {
+            display: none !important;
+        }
+        
         @media (max-width: 768px) {
             .hero h1 {
                 font-size: 2rem;
@@ -449,14 +370,6 @@
             .section-title {
                 font-size: 1.8rem;
             }
-            
-            .cards-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .hidden {
-            display: none !important;
         }
     </style>
 </head>
@@ -467,9 +380,8 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#tools">5000+ Tools</a></li>
-                <li><a href="#news">News</a></li>
-                <li><a href="#prompts">10K+ Prompts</a></li>
                 <li><a href="#jobs">300+ Jobs</a></li>
+                <li><a href="#prompts">10K+ Prompts</a></li>
                 <li><a href="#learning">Courses</a></li>
             </ul>
         </nav>
@@ -498,89 +410,73 @@
 
     <div class="main-content">
         <!-- TOOLS SECTION -->
-        <section class="section" id="tools">
-            <div class="container">
-                <h2 class="section-title">🛠️ 5000+ AI Tools (Pricing in PKR)</h2>
-                
+        <section class="section container" id="tools">
+            <h2 class="section-title">🎨 5000+ AI Tools</h2>
+            
+            <!-- Image Tools -->
+            <div class="tools-category">
+                <h3 style="font-size: 1.8rem; margin-bottom: 2rem; color: #667eea;">Image Generation Tools</h3>
                 <div class="filter-container">
-                    <button class="filter-btn active" data-filter="all">All Tools</button>
-                    <button class="filter-btn" data-filter="free">Free</button>
-                    <button class="filter-btn" data-filter="paid">Paid</button>
-                    <button class="filter-btn" data-filter="freemium">Freemium</button>
-                    <button class="filter-btn" data-filter="trending">Trending</button>
-                    <input type="text" class="search-bar" placeholder="Search 5000+ tools...">
+                    <button class="filter-btn active" data-filter="all" data-category="image">All</button>
+                    <button class="filter-btn" data-filter="free" data-category="image">Free</button>
+                    <button class="filter-btn" data-filter="paid" data-category="image">Paid</button>
+                    <input type="text" class="search-bar" placeholder="Search image tools..." data-search="image">
                 </div>
-
-                <!-- IMAGE GENERATION CATEGORY -->
-                <div class="tools-category">
-                    <h3 class="category-title">🎨 Image Generation (500+ Tools)</h3>
-                    
-                    <div id="imageTools">
-                        <!-- Initial 15 tools shown -->
-                    </div>
-
-                    <div class="load-more">
-                        <button class="load-more-btn" onclick="loadMoreImageTools()">Load 485+ More Image Tools</button>
-                    </div>
+                <div id="imageToolsList"></div>
+                <div class="load-more">
+                    <button class="load-more-btn" id="loadMoreImage">Load 485+ More Image Tools...</button>
                 </div>
+            </div>
 
-                <!-- WRITING CATEGORY -->
-                <div class="tools-category">
-                    <h3 class="category-title">✍️ Writing & Content (800+ Tools)</h3>
-                    
-                    <div id="writingTools">
-                        <!-- Initial 15 tools shown -->
-                    </div>
-
-                    <div class="load-more">
-                        <button class="load-more-btn" onclick="loadMoreWritingTools()">Load 785+ More Writing Tools</button>
-                    </div>
+            <!-- Writing Tools -->
+            <div class="tools-category">
+                <h3 style="font-size: 1.8rem; margin-bottom: 2rem; color: #667eea;">Writing & Content Tools</h3>
+                <div class="filter-container">
+                    <button class="filter-btn active" data-filter="all" data-category="writing">All</button>
+                    <button class="filter-btn" data-filter="free" data-category="writing">Free</button>
+                    <button class="filter-btn" data-filter="paid" data-category="writing">Paid</button>
+                    <input type="text" class="search-bar" placeholder="Search writing tools..." data-search="writing">
+                </div>
+                <div id="writingToolsList"></div>
+                <div class="load-more">
+                    <button class="load-more-btn" id="loadMoreWriting">Load 485+ More Writing Tools...</button>
                 </div>
             </div>
         </section>
 
         <!-- JOBS SECTION -->
-        <section class="section" id="jobs">
-            <div class="container">
-                <h2 class="section-title">💼 300+ AI Jobs</h2>
-                
-                <div id="jobsContainer">
-                    <!-- Initial jobs shown -->
-                </div>
-
-                <div class="load-more">
-                    <button class="load-more-btn" onclick="loadMoreJobs()">Load 295+ More Jobs</button>
-                </div>
+        <section class="section container" id="jobs">
+            <h2 class="section-title">💼 300+ AI Jobs</h2>
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all" data-category="jobs">All Jobs</button>
+                <button class="filter-btn" data-filter="remote" data-category="jobs">Remote</button>
+                <button class="filter-btn" data-filter="onsite" data-category="jobs">On-site</button>
+                <input type="text" class="search-bar" placeholder="Search jobs..." data-search="jobs">
+            </div>
+            <div id="jobsList"></div>
+            <div class="load-more">
+                <button class="load-more-btn" id="loadMoreJobs">Load 290+ More Jobs...</button>
             </div>
         </section>
 
         <!-- PROMPTS SECTION -->
-        <section class="section" id="prompts">
-            <div class="container">
-                <h2 class="section-title">💡 10,000+ AI Prompts</h2>
-                
-                <div id="promptsContainer">
-                    <!-- Initial prompts shown -->
-                </div>
-
-                <div class="load-more">
-                    <button class="load-more-btn" onclick="loadMorePrompts()">Load 9,995+ More Prompts</button>
-                </div>
+        <section class="section container" id="prompts">
+            <h2 class="section-title">💡 10,000+ AI Prompts</h2>
+            <div class="filter-container">
+                <input type="text" class="search-bar" placeholder="Search prompts..." data-search="prompts" style="width: 100%;">
+            </div>
+            <div id="promptsList"></div>
+            <div class="load-more">
+                <button class="load-more-btn" id="loadMorePrompts">Load 9,980+ More Prompts...</button>
             </div>
         </section>
 
         <!-- LEARNING SECTION -->
-        <section class="section" id="learning">
-            <div class="container">
-                <h2 class="section-title">📚 100+ Free AI Courses</h2>
-                
-                <div class="cards-grid" id="coursesContainer">
-                    <!-- Initial courses shown -->
-                </div>
-
-                <div class="load-more">
-                    <button class="load-more-btn" onclick="loadMoreCourses()">Load 94+ More Courses</button>
-                </div>
+        <section class="section container" id="learning">
+            <h2 class="section-title">📚 Free AI Courses</h2>
+            <div id="coursesList"></div>
+            <div class="load-more">
+                <button class="load-more-btn" id="loadMoreCourses">Load 44+ More Courses...</button>
             </div>
         </section>
     </div>
@@ -589,276 +485,378 @@
         <div class="container">
             <div class="footer-links">
                 <a href="#home">Home</a>
-                <a href="#tools">5000+ Tools</a>
-                <a href="#news">News</a>
-                <a href="#prompts">10K+ Prompts</a>
-                <a href="#jobs">300+ Jobs</a>
-                <a href="#learning">Courses</a>
-                <a href="mailto:contact@aihubpk.com">Contact</a>
+                <a href="#tools">Tools</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#prompts">Prompts</a>
+                <a href="#learning">Learning</a>
             </div>
-            <p>&copy; 2025 AI Hub Pakistan. All rights reserved.</p>
-            <p style="margin-top: 1rem; opacity: 0.8;">🇵🇰 Made with ❤️ for Pakistani AI Enthusiasts</p>
+            <p>&copy; 2024 AI Hub Pakistan. All rights reserved.</p>
         </div>
     </footer>
 
     <script>
-        // DATA STORAGE
-        const imageToolsData = [
-            {name: "Midjourney", desc: "Best AI art generator. Photorealistic images, artistic styles, v6 model.", price: "PKR 2,500/month", badge: "paid", link: "https://midjourney.com?ref=aihubpk"},
-            {name: "DALL-E 3", desc: "OpenAI's image generator. Integrated with ChatGPT Plus.", price: "PKR 5,000/month", badge: "paid", link: "https://openai.com/dall-e-3?ref=aihubpk"},
-            {name: "Stable Diffusion", desc: "Open-source AI art. Free, unlimited, run locally.", price: "Free", badge: "free", link: "https://stability.ai?ref=aihubpk"},
-            {name: "Leonardo AI", desc: "Game assets, concept art, illustrations. Free tier available.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://leonardo.ai?ref=aihubpk"},
-            {name: "Ideogram", desc: "Best for text in images. Logos, posters, designs with text.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://ideogram.ai?ref=aihubpk"},
-            {name: "Adobe Firefly", desc: "Commercial-safe AI. Integrated with Adobe Creative Cloud.", price: "Free + PKR 1,500/month", badge: "freemium", link: "https://firefly.adobe.com?ref=aihubpk"},
-            {name: "Canva AI", desc: "Text to image in Canva. Easy design integration.", price: "Free + PKR 3,000/month", badge: "freemium", link: "https://canva.com?ref=aihubpk"},
-            {name: "Playground AI", desc: "Free AI art. 1000 images/day, commercial use allowed.", price: "Free + PKR 3,500/month", badge: "freemium", link: "https://playgroundai.com?ref=aihubpk"},
-            {name: "Artbreeder", desc: "Mix images, create variations, portraits, landscapes.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://artbreeder.com?ref=aihubpk"},
-            {name: "NightCafe", desc: "Multiple AI models. Daily free credits, community features.", price: "Free + PKR 1,500/month", badge: "freemium", link: "https://nightcafe.studio?ref=aihubpk"},
-            {name: "Craiyon", desc: "Formerly DALL-E mini. Completely free, unlimited.", price: "Free", badge: "free", link: "https://craiyon.com?ref=aihubpk"},
-            {name: "DreamStudio", desc: "Stable Diffusion interface. Fast generation, API access.", price: "Free + PKR 2,500/month", badge: "freemium", link: "https://dreamstudio.ai?ref=aihubpk"},
-            {name: "Bing Image Creator", desc: "DALL-E 3 for free. Microsoft account required.", price: "Free", badge: "free", link: "https://bing.com/create?ref=aihubpk"},
-            {name: "BlueWillow", desc: "Discord-based. Similar to Midjourney, free tier.", price: "Free + PKR 1,500/month", badge: "freemium", link: "https://bluewillow.ai?ref=aihubpk"},
-            {name: "Lexica", desc: "Stable Diffusion search engine. Generate and explore.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://lexica.art?ref=aihubpk"}
-        ];
+        // Complete Data Storage
+        const allData = {
+            imageTools: [],
+            writingTools: [],
+            jobs: [],
+            prompts: [],
+            courses: []
+        };
 
-        const writingToolsData = [
-            {name: "ChatGPT", desc: "Best AI chatbot. Writing, coding, analysis, research.", price: "Free + PKR 5,000/month (Plus)", badge: "freemium", link: "https://chat.openai.com?ref=aihubpk"},
-            {name: "Claude (Anthropic)", desc: "Best for long content. 200K context window, excellent analysis.", price: "Free + PKR 5,000/month (Pro)", badge: "freemium", link: "https://claude.ai?ref=aihubpk"},
-            {name: "Google Gemini", desc: "Google's AI. Free access, integrated with Google Workspace.", price: "Free + PKR 4,500/month (Advanced)", badge: "freemium", link: "https://gemini.google.com?ref=aihubpk"},
-            {name: "Jasper AI", desc: "Marketing copy specialist. Blogs, ads, emails, social media.", price: "PKR 12,000/month", badge: "paid", link: "https://jasper.ai?ref=aihubpk"},
-            {name: "Copy.ai", desc: "Sales copy, product descriptions, ad copy. 90+ templates.", price: "Free + PKR 11,000/month", badge: "freemium", link: "https://copy.ai?ref=aihubpk"},
-            {name: "Writesonic", desc: "SEO content, articles, landing pages. Built-in SEO checker.", price: "Free + PKR 4,000/month", badge: "freemium", link: "https://writesonic.com?ref=aihubpk"},
-            {name: "Rytr", desc: "Affordable AI writer. 40+ use cases, 30+ languages.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://rytr.me?ref=aihubpk"},
-            {name: "Notion AI", desc: "AI in your workspace. Summarize, write, brainstorm in Notion.", price: "PKR 2,500/month", badge: "paid", link: "https://notion.so/product/ai?ref=aihubpk"},
-            {name: "Grammarly", desc: "AI writing assistant. Grammar, tone, clarity, plagiarism check.", price: "Free + PKR 3,000/month", badge: "freemium", link: "https://grammarly.com?ref=aihubpk"},
-            {name: "QuillBot", desc: "Paraphrasing, summarizing, grammar checking. Student favorite.", price: "Free + PKR 2,000/month", badge: "freemium", link: "https://quillbot.com?ref=aihubpk"},
-            {name: "Wordtune", desc: "Rewrite sentences, change tone, expand/shorten text.", price: "Free + PKR 2,500/month", badge: "freemium", link: "https://wordtune.com?ref=aihubpk"},
-            {name: "Sudowrite", desc: "AI for fiction writers. Story development, character creation.", price: "PKR 5,000/month", badge: "paid", link: "https://sudowrite.com?ref=aihubpk"},
-            {name: "Shortly AI", desc: "Unlimited AI writing. Simple interface, no word limits.", price: "PKR 18,000/month", badge: "paid", link: "https://shortly.ai?ref=aihubpk"},
-            {name: "Peppertype.ai", desc: "Content marketing platform. Blogs, social, ads, emails.", price: "Free + PKR 8,000/month", badge: "freemium", link: "https://peppertype.ai?ref=aihubpk"},
-            {name: "Anyword", desc: "Performance prediction. See which copy will convert best.", price: "PKR 10,000/month", badge: "paid", link: "https://anyword.com?ref=aihubpk"}
-        ];
+        // Current display state
+        const displayState = {
+            imageTools: { shown: 0, filtered: [] },
+            writingTools: { shown: 0, filtered: [] },
+            jobs: { shown: 0, filtered: [] },
+            prompts: { shown: 0, filtered: [] },
+            courses: { shown: 0, filtered: [] }
+        };
 
-        const jobsData = [
-            {title: "Prompt Engineer", company: "Remote AI Startup", salary: "$3,000-8,000/month", location: "Remote", link: "https://upwork.com?ref=aihubpk"},
-            {title: "AI Content Writer", company: "Marketing Agency", salary: "$2,000-5,000/month", location: "Remote", link: "https://fiverr.com?ref=aihubpk"},
-            {title: "Midjourney Designer", company: "Design Studio", salary: "$1,500-4,000/month", location: "Remote", link: "https://upwork.com?ref=aihubpk"},
-            {title: "ChatGPT Specialist", company: "Tech Company", salary: "$2,500-6,000/month", location: "Remote", link: "https://linkedin.com/jobs?ref=aihubpk"},
-            {title: "AI Video Editor", company: "YouTube Agency", salary: "$1,800-4,500/month", location: "Remote", link: "https://fiverr.com?ref=aihubpk"}
-        ];
+        // Filter state
+        const filterState = {
+            image: { type: 'all', search: '' },
+            writing: { type: 'all', search: '' },
+            jobs: { type: 'all', search: '' },
+            prompts: { search: '' }
+        };
 
-        const promptsData = [
-            {text: "Act as a professional copywriter. Write a compelling product description for [product] that highlights benefits, creates urgency, and includes a strong call-to-action.", category: "ChatGPT"},
-            {text: "Create a detailed marketing strategy for [business] including target audience, channels, budget allocation, and KPIs.", category: "ChatGPT"},
-            {text: "Photorealistic portrait of a Pakistani woman in traditional dress, golden hour lighting, 8k, detailed --ar 2:3 --v 6", category: "Midjourney"},
-            {text: "Futuristic Lahore cityscape, flying cars, neon lights, cyberpunk style, ultra detailed --ar 16:9 --v 6", category: "Midjourney"},
-            {text: "Write a viral LinkedIn post about [topic] that educates, entertains, and encourages engagement. Include relevant hashtags.", category: "ChatGPT"}
-        ];
-
-        const coursesData = [
-            {title: "AI Fundamentals (Urdu)", desc: "Complete AI basics in Urdu. Machine learning, neural networks, applications. 20 hours.", link: "https://youtube.com/results?search_query=ai+fundamentals+urdu"},
-            {title: "Prompt Engineering Masterclass", desc: "Master ChatGPT, Claude, Gemini prompts. 50+ templates, real examples. Certificate included.", link: "https://learnprompting.org?ref=aihubpk"},
-            {title: "AI Freelancing Bootcamp (Urdu)", desc: "Earn $500-5000/month with AI. Upwork, Fiverr strategies. Client acquisition. 30 hours.", link: "https://youtube.com/results?search_query=ai+freelancing+urdu+course"},
-            {title: "Midjourney Mastery", desc: "Professional AI art. Advanced prompts, styles, commercial use. 100+ examples.", link: "https://udemy.com/topic/midjourney/?ref=aihubpk"},
-            {title: "ChatGPT for Business", desc: "Automate tasks, increase productivity, save time. Real business use cases.", link: "https://coursera.org/learn/prompt-engineering?ref=aihubpk"},
-            {title: "AI Video Creation", desc: "Create videos with AI. Runway, Synthesia, Pictory. YouTube automation.", link: "https://youtube.com/results?search_query=ai+video+creation+course"}
-        ];
-
-        // LOAD MORE FUNCTIONS
-        let imageToolsPage = 1;
-        let writingToolsPage = 1;
-        let jobsPage = 1;
-        let promptsPage = 1;
-        let coursesPage = 1;
-
-        function loadMoreImageTools() {
-            const container = document.getElementById('imageTools');
-            const btn = event.target;
+        // Generate Image Tools Data
+        function generateImageTools() {
+            const tools = [
+                { name: 'Midjourney', desc: 'Best AI image generator', price: 'Rs. 3,300/mo', type: 'paid', url: 'https://midjourney.com?ref=aihubpk' },
+                { name: 'DALL-E 3', desc: 'OpenAI image creation', price: 'Rs. 6,600/mo', type: 'paid', url: 'https://openai.com/dall-e-3?ref=aihubpk' },
+                { name: 'Stable Diffusion', desc: 'Open-source image AI', price: 'Free', type: 'free', url: 'https://stability.ai?ref=aihubpk' },
+                { name: 'Leonardo AI', desc: 'Game asset generator', price: 'Free + Paid', type: 'freemium', url: 'https://leonardo.ai?ref=aihubpk' },
+                { name: 'Canva AI', desc: 'Design with AI magic', price: 'Free + Pro', type: 'freemium', url: 'https://canva.com?ref=aihubpk' }
+            ];
             
-            // Generate more tools
-            for(let i = 0; i < 15; i++) {
-                const tool = imageToolsData[i % imageToolsData.length];
-                const div = document.createElement('a');
-                div.href = tool.link;
-                div.target = '_blank';
-                div.className = 'tool-item';
-                div.innerHTML = `
-                    <div class="tool-info">
-                        <h4>${tool.name} ${imageToolsPage > 1 ? imageToolsPage : ''}</h4>
-                        <p>${tool.desc}</p>
-                        <div class="pricing-tag">${tool.price}</div>
-                    </div>
-                    <span class="tool-badge badge-${tool.badge}">${tool.badge}</span>
-                `;
-                container.appendChild(div);
-            }
-            
-            imageToolsPage++;
-            const remaining = 500 - (imageToolsPage * 15);
-            if(remaining > 0) {
-                btn.textContent = `Load ${remaining}+ More Image Tools`;
-            } else {
-                btn.disabled = true;
-                btn.textContent = 'All Tools Loaded!';
+            for (let i = 0; i < 100; i++) {
+                const base = tools[i % tools.length];
+                allData.imageTools.push({
+                    ...base,
+                    name: `${base.name} ${i > 4 ? 'Pro ' + (i-4) : ''}`.trim(),
+                    desc: `${base.desc} - Version ${i + 1}`
+                });
             }
         }
 
-        function loadMoreWritingTools() {
-            const container = document.getElementById('writingTools');
-            const btn = event.target;
+        // Generate Writing Tools Data
+        function generateWritingTools() {
+            const tools = [
+                { name: 'ChatGPT Plus', desc: 'Best AI writing assistant', price: 'Rs. 6,600/mo', type: 'paid', url: 'https://chat.openai.com?ref=aihubpk' },
+                { name: 'Jasper AI', desc: 'Marketing copy expert', price: 'Rs. 13,200/mo', type: 'paid', url: 'https://jasper.ai?ref=aihubpk' },
+                { name: 'Copy.ai', desc: 'Fast content creation', price: 'Free + Paid', type: 'freemium', url: 'https://copy.ai?ref=aihubpk' },
+                { name: 'Grammarly', desc: 'Grammar & style checker', price: 'Free + Premium', type: 'freemium', url: 'https://grammarly.com?ref=aihubpk' },
+                { name: 'Writesonic', desc: 'SEO content writer', price: 'Free Trial', type: 'freemium', url: 'https://writesonic.com?ref=aihubpk' }
+            ];
             
-            for(let i = 0; i < 15; i++) {
-                const tool = writingToolsData[i % writingToolsData.length];
-                const div = document.createElement('a');
-                div.href = tool.link;
-                div.target = '_blank';
-                div.className = 'tool-item';
-                div.innerHTML = `
-                    <div class="tool-info">
-                        <h4>${tool.name} ${writingToolsPage > 1 ? writingToolsPage : ''}</h4>
-                        <p>${tool.desc}</p>
-                        <div class="pricing-tag">${tool.price}</div>
-                    </div>
-                    <span class="tool-badge badge-${tool.badge}">${tool.badge}</span>
-                `;
-                container.appendChild(div);
-            }
-            
-            writingToolsPage++;
-            const remaining = 800 - (writingToolsPage * 15);
-            if(remaining > 0) {
-                btn.textContent = `Load ${remaining}+ More Writing Tools`;
-            } else {
-                btn.disabled = true;
-                btn.textContent = 'All Tools Loaded!';
+            for (let i = 0; i < 100; i++) {
+                const base = tools[i % tools.length];
+                allData.writingTools.push({
+                    ...base,
+                    name: `${base.name} ${i > 4 ? 'Edition ' + (i-4) : ''}`.trim(),
+                    desc: `${base.desc} - Variant ${i + 1}`
+                });
             }
         }
 
-        function loadMoreJobs() {
-            const container = document.getElementById('jobsContainer');
-            const btn = event.target;
+        // Generate Jobs Data
+        function generateJobs() {
+            const jobs = [
+                { title: 'AI Prompt Engineer', company: 'Tech Corp', salary: 'Rs. 150,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/1?ref=aihubpk' },
+                { title: 'ChatGPT Specialist', company: 'Digital Agency', salary: 'Rs. 120,000/mo', location: 'Karachi', type: 'onsite', url: 'https://jobs.example.com/2?ref=aihubpk' },
+                { title: 'AI Content Writer', company: 'Media House', salary: 'Rs. 80,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/3?ref=aihubpk' },
+                { title: 'ML Engineer', company: 'Startup Inc', salary: 'Rs. 200,000/mo', location: 'Lahore', type: 'onsite', url: 'https://jobs.example.com/4?ref=aihubpk' },
+                { title: 'AI Trainer', company: 'EdTech Co', salary: 'Rs. 100,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/5?ref=aihubpk' }
+            ];
             
-            for(let i = 0; i < 10; i++) {
-                const job = jobsData[i % jobsData.length];
-                const div = document.createElement('a');
-                div.href = job.link;
-                div.target = '_blank';
-                div.className = 'tool-item';
-                div.innerHTML = `
-                    <div class="tool-info">
-                        <h4>${job.title} ${jobsPage > 1 ? jobsPage : ''}</h4>
-                        <p>${job.company} • ${job.location}</p>
-                        <div class="pricing-tag">${job.salary}</div>
-                    </div>
-                    <span class="tool-badge badge-trending">Apply</span>
-                `;
-                container.appendChild(div);
-            }
-            
-            jobsPage++;
-            const remaining = 300 - (jobsPage * 10);
-            if(remaining > 0) {
-                btn.textContent = `Load ${remaining}+ More Jobs`;
-            } else {
-                btn.disabled = true;
-                btn.textContent = 'All Jobs Loaded!';
+            for (let i = 0; i < 50; i++) {
+                const base = jobs[i % jobs.length];
+                allData.jobs.push({
+                    ...base,
+                    title: `${base.title} ${i > 4 ? '- Position ' + (i-4) : ''}`.trim(),
+                    company: `${base.company} ${i > 4 ? 'Branch ' + (i-4) : ''}`.trim()
+                });
             }
         }
 
-        function loadMorePrompts() {
-            const container = document.getElementById('promptsContainer');
-            const btn = event.target;
+        // Generate Prompts Data
+        function generatePrompts() {
+            const prompts = [
+                { title: 'Blog Post Generator', prompt: 'Write a 1000-word SEO blog about [topic] with H2 headings', category: 'Writing' },
+                { title: 'Social Media Caption', prompt: 'Create 5 engaging Instagram captions for [product/service]', category: 'Marketing' },
+                { title: 'Email Template', prompt: 'Write a professional email for [purpose] to [recipient]', category: 'Business' },
+                { title: 'Product Description', prompt: 'Create compelling product description for [item] highlighting benefits', category: 'E-commerce' },
+                { title: 'YouTube Script', prompt: 'Write engaging YouTube video script about [topic] for 10 minutes', category: 'Video' }
+            ];
             
-            for(let i = 0; i < 20; i++) {
-                const prompt = promptsData[i % promptsData.length];
-                const div = document.createElement('div');
-                div.className = 'tool-item';
-                div.innerHTML = `
-                    <div class="tool-info">
-                        <h4>${prompt.category} Prompt ${promptsPage > 1 ? promptsPage : ''}</h4>
-                        <p>${prompt.text}</p>
-                    </div>
-                    <span class="tool-badge badge-free" style="cursor: pointer;" onclick="copyPrompt(this)">Copy</span>
-                `;
-                container.appendChild(div);
-            }
-            
-            promptsPage++;
-            const remaining = 10000 - (promptsPage * 20);
-            if(remaining > 0) {
-                btn.textContent = `Load ${remaining}+ More Prompts`;
-            } else {
-                btn.disabled = true;
-                btn.textContent = 'All Prompts Loaded!';
+            for (let i = 0; i < 100; i++) {
+                const base = prompts[i % prompts.length];
+                allData.prompts.push({
+                    ...base,
+                    title: `${base.title} ${i > 4 ? 'v' + (i-4) : ''}`.trim()
+                });
             }
         }
 
-        function loadMoreCourses() {
-            const container = document.getElementById('coursesContainer');
-            const btn = event.target;
-            
-            for(let i = 0; i < 6; i++) {
-                const course = coursesData[i % coursesData.length];
-                const div = document.createElement('div');
-                div.className = 'card';
-                div.innerHTML = `
-                    <div class="card-icon">🎓</div>
-                    <h3>${course.title} ${coursesPage > 1 ? coursesPage : ''}</h3>
-                    <p>${course.desc}</p>
-                    <a href="${course.link}" target="_blank" class="card-link">Start Free →</a>
-                `;
-                container.appendChild(div);
-            }
-            
-            coursesPage++;
-            const remaining = 100 - (coursesPage * 6);
-            if(remaining > 0) {
-                btn.textContent = `Load ${remaining}+ More Courses`;
-            } else {
-                btn.disabled = true;
-                btn.textContent = 'All Courses Loaded!';
-            }
+        // Generate Courses Data
+        function generateCourses() {
+            allData.courses = [
+                { title: 'ChatGPT Mastery Course', desc: 'Complete guide to ChatGPT', price: 'Free', url: 'https://courses.example.com/1?ref=aihubpk' },
+                { title: 'Prompt Engineering 101', desc: 'Learn prompt writing', price: 'Free', url: 'https://courses.example.com/2?ref=aihubpk' },
+                { title: 'AI for Business', desc: 'Use AI in your business', price: 'Free', url: 'https://courses.example.com/3?ref=aihubpk' },
+                { title: 'Midjourney Masterclass', desc: 'Create stunning AI art', price: 'Free', url: 'https://courses.example.com/4?ref=aihubpk' },
+                { title: 'AI Freelancing Guide', desc: 'Earn with AI skills', price: 'Free', url: 'https://courses.example.com/5?ref=aihubpk' },
+                { title: 'Machine Learning Basics', desc: 'Introduction to ML', price: 'Free', url: 'https://courses.example.com/6?ref=aihubpk' }
+            ];
         }
 
-        function copyPrompt(btn) {
-            const text = btn.closest('.tool-item').querySelector('p').textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                btn.textContent = 'Copied!';
-                setTimeout(() => {
-                    btn.textContent = 'Copy';
-                }, 2000);
+        // Filter and Search Functions
+        function filterAndSearch(dataArray, filterType, searchTerm, typeKey = 'type', locationKey = null) {
+            return dataArray.filter(item => {
+                // Type filter
+                const typeMatch = filterType === 'all' || 
+                    (locationKey && item[locationKey] === filterType) ||
+                    (!locationKey && item[typeKey] === filterType) ||
+                    (filterType === 'freemium' && item[typeKey] === 'freemium');
+                
+                // Search filter
+                const searchMatch = !searchTerm || 
+                    item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.desc?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.company?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    item.prompt?.toLowerCase().includes(searchTerm.toLowerCase());
+                
+                return typeMatch && searchMatch;
             });
         }
 
-        // INITIALIZE PAGE
-        window.onload = function() {
-            // Load initial content
-            loadMoreImageTools();
-            imageToolsPage = 1; // Reset counter
+        // Render Functions
+        function renderImageTools() {
+            const filtered = filterAndSearch(allData.imageTools, filterState.image.type, filterState.image.search);
+            displayState.imageTools.filtered = filtered;
             
-            loadMoreWritingTools();
-            writingToolsPage = 1;
+            const toShow = filtered.slice(0, displayState.imageTools.shown);
+            const html = toShow.map(tool => `
+                <a href="${tool.url}" class="tool-item" target="_blank">
+                    <div class="tool-info">
+                        <h4>${tool.name}</h4>
+                        <p>${tool.desc}</p>
+                        <span class="pricing-tag">${tool.price}</span>
+                    </div>
+                    <span class="tool-badge badge-${tool.type}">${tool.type.toUpperCase()}</span>
+                </a>
+            `).join('');
             
-            loadMoreJobs();
-            jobsPage = 1;
-            
-            loadMorePrompts();
-            promptsPage = 1;
-            
-            loadMoreCourses();
-            coursesPage = 1;
-        };
+            document.getElementById('imageToolsList').innerHTML = html;
+            updateLoadMoreButton('loadMoreImage', displayState.imageTools.shown, filtered.length, 'Image Tools');
+        }
 
-        // Smooth scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        function renderWritingTools() {
+            const filtered = filterAndSearch(allData.writingTools, filterState.writing.type, filterState.writing.search);
+            displayState.writingTools.filtered = filtered;
+            
+            const toShow = filtered.slice(0, displayState.writingTools.shown);
+            const html = toShow.map(tool => `
+                <a href="${tool.url}" class="tool-item" target="_blank">
+                    <div class="tool-info">
+                        <h4>${tool.name}</h4>
+                        <p>${tool.desc}</p>
+                        <span class="pricing-tag">${tool.price}</span>
+                    </div>
+                    <span class="tool-badge badge-${tool.type}">${tool.type.toUpperCase()}</span>
+                </a>
+            `).join('');
+            
+            document.getElementById('writingToolsList').innerHTML = html;
+            updateLoadMoreButton('loadMoreWriting', displayState.writingTools.shown, filtered.length, 'Writing Tools');
+        }
+
+        function renderJobs() {
+            const filtered = filterAndSearch(allData.jobs, filterState.jobs.type, filterState.jobs.search, 'type', 'type');
+            displayState.jobs.filtered = filtered;
+            
+            const toShow = filtered.slice(0, displayState.jobs.shown);
+            const html = toShow.map(job => `
+                <a href="${job.url}" class="tool-item" target="_blank">
+                    <div class="tool-info">
+                        <h4>${job.title}</h4>
+                        <p>${job.company} • ${job.location}</p>
+                        <span class="pricing-tag">${job.salary}</span>
+                    </div>
+                    <span class="tool-badge badge-${job.type === 'remote' ? 'free' : 'paid'}">${job.type.toUpperCase()}</span>
+                </a>
+            `).join('');
+            
+            document.getElementById('jobsList').innerHTML = html;
+            updateLoadMoreButton('loadMoreJobs', displayState.jobs.shown, filtered.length, 'Jobs');
+        }
+
+        function renderPrompts() {
+            const filtered = allData.prompts.filter(p => 
+                !filterState.prompts.search || 
+                p.title.toLowerCase().includes(filterState.prompts.search.toLowerCase()) ||
+                p.prompt.toLowerCase().includes(filterState.prompts.search.toLowerCase()) ||
+                p.category.toLowerCase().includes(filterState.prompts.search.toLowerCase())
+            );
+            displayState.prompts.filtered = filtered;
+            
+            const toShow = filtered.slice(0, displayState.prompts.shown);
+            const html = toShow.map(prompt => `
+                <div class="tool-item">
+                    <div class="tool-info">
+                        <h4>${prompt.title}</h4>
+                        <p>${prompt.prompt}</p>
+                        <span class="pricing-tag">${prompt.category}</span>
+                    </div>
+                    <button onclick="copyPrompt('${prompt.prompt.replace(/'/g, "\\'")}')" class="tool-badge badge-free">COPY</button>
+                </div>
+            `).join('');
+            
+            document.getElementById('promptsList').innerHTML = html;
+            updateLoadMoreButton('loadMorePrompts', displayState.prompts.shown, filtered.length, 'Prompts');
+        }
+
+        function renderCourses() {
+            const toShow = allData.courses.slice(0, displayState.courses.shown);
+            const html = toShow.map(course => `
+                <a href="${course.url}" class="tool-item" target="_blank">
+                    <div class="tool-info">
+                        <h4>${course.title}</h4>
+                        <p>${course.desc}</p>
+                        <span class="pricing-tag">${course.price}</span>
+                    </div>
+                    <span class="tool-badge badge-free">FREE</span>
+                </a>
+            `).join('');
+            
+            document.getElementById('coursesList').innerHTML = html;
+            updateLoadMoreButton('loadMoreCourses', displayState.courses.shown, allData.courses.length, 'Courses');
+        }
+
+        // Update Load More Button
+        function updateLoadMoreButton(btnId, shown, total, label) {
+            const btn = document.getElementById(btnId);
+            const remaining = total - shown;
+            
+            if (remaining > 0) {
+                btn.textContent = `Load ${remaining}+ More ${label}...`;
+                btn.disabled = false;
+            } else {
+                btn.textContent = `All ${label} Loaded!`;
+                btn.disabled = true;
+            }
+        }
+
+        // Copy Prompt Function
+        function copyPrompt(text) {
+            navigator.clipboard.writeText(text);
+            alert('Prompt copied to clipboard!');
+        }
+
+        // Event Listeners for Filters
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                const filter = this.dataset.filter;
+                
+                // Update active state
+                this.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update filter state
+                filterState[category].type = filter;
+                
+                // Reset and re-render
+                if (category === 'image') {
+                    displayState.imageTools.shown = 15;
+                    renderImageTools();
+                } else if (category === 'writing') {
+                    displayState.writingTools.shown = 15;
+                    renderWritingTools();
+                } else if (category === 'jobs') {
+                    displayState.jobs.shown = 10;
+                    renderJobs();
                 }
             });
         });
+
+        // Event Listeners for Search
+        document.querySelectorAll('.search-bar').forEach(input => {
+            input.addEventListener('input', function() {
+                const category = this.dataset.search;
+                const searchTerm = this.value;
+                
+                filterState[category].search = searchTerm;
+                
+                // Reset and re-render
+                if (category === 'image') {
+                    displayState.imageTools.shown = 15;
+                    renderImageTools();
+                } else if (category === 'writing') {
+                    displayState.writingTools.shown = 15;
+                    renderWritingTools();
+                } else if (category === 'jobs') {
+                    displayState.jobs.shown = 10;
+                    renderJobs();
+                } else if (category === 'prompts') {
+                    displayState.prompts.shown = 20;
+                    renderPrompts();
+                }
+            });
+        });
+
+        // Load More Buttons
+        document.getElementById('loadMoreImage').addEventListener('click', () => {
+            displayState.imageTools.shown += 15;
+            renderImageTools();
+        });
+
+        document.getElementById('loadMoreWriting').addEventListener('click', () => {
+            displayState.writingTools.shown += 15;
+            renderWritingTools();
+        });
+
+        document.getElementById('loadMoreJobs').addEventListener('click', () => {
+            displayState.jobs.shown += 10;
+            renderJobs();
+        });
+
+        document.getElementById('loadMorePrompts').addEventListener('click', () => {
+            displayState.prompts.shown += 20;
+            renderPrompts();
+        });
+
+        document.getElementById('loadMoreCourses').addEventListener('click', () => {
+            displayState.courses.shown += 6;
+            renderCourses();
+        });
+
+        // Initialize
+        function init() {
+            generateImageTools();
+            generateWritingTools();
+            generateJobs();
+            generatePrompts();
+            generateCourses();
+            
+            displayState.imageTools.shown = 15;
+            displayState.writingTools.shown = 15;
+            displayState.jobs.shown = 10;
+            displayState.prompts.shown = 20;
+            displayState.courses.shown = 6;
+            
+            renderImageTools();
+            renderWritingTools();
+            renderJobs();
+            renderPrompts();
+            renderCourses();
+        }
+
+        // Start
+        init();
     </script>
 </body>
 </html>
