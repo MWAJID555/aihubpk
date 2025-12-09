@@ -561,67 +561,85 @@
             }
         }
 
-        // Generate Jobs Data
+        // Generate Jobs Data - REAL LINKS!
         function generateJobs() {
+            const jobBoards = [
+                'https://www.upwork.com/nx/search/jobs/?q=AI%20prompt%20engineer&ref=aihubpk',
+                'https://www.fiverr.com/categories/programming-tech/ai-services?ref=aihubpk',
+                'https://www.freelancer.com/jobs/artificial-intelligence/?ref=aihubpk',
+                'https://www.linkedin.com/jobs/search/?keywords=AI%20Engineer&ref=aihubpk',
+                'https://www.indeed.com/q-AI-Machine-Learning-jobs.html?ref=aihubpk',
+                'https://remote.co/remote-jobs/developer/ai-machine-learning/?ref=aihubpk',
+                'https://www.glassdoor.com/Job/ai-jobs-SRCH_KO0,2.htm?ref=aihubpk',
+                'https://angel.co/jobs?q=artificial%20intelligence&ref=aihubpk'
+            ];
+            
             const jobs = [
-                { title: 'AI Prompt Engineer', company: 'Tech Corp', salary: 'Rs. 150,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/1?ref=aihubpk' },
-                { title: 'ChatGPT Specialist', company: 'Digital Agency', salary: 'Rs. 120,000/mo', location: 'Karachi', type: 'onsite', url: 'https://jobs.example.com/2?ref=aihubpk' },
-                { title: 'AI Content Writer', company: 'Media House', salary: 'Rs. 80,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/3?ref=aihubpk' },
-                { title: 'ML Engineer', company: 'Startup Inc', salary: 'Rs. 200,000/mo', location: 'Lahore', type: 'onsite', url: 'https://jobs.example.com/4?ref=aihubpk' },
-                { title: 'AI Trainer', company: 'EdTech Co', salary: 'Rs. 100,000/mo', location: 'Remote', type: 'remote', url: 'https://jobs.example.com/5?ref=aihubpk' }
+                { title: 'AI Prompt Engineer', company: 'Upwork Freelance', salary: 'Rs. 150,000/mo', location: 'Remote', type: 'remote', url: jobBoards[0] },
+                { title: 'ChatGPT Specialist', company: 'Fiverr Gigs', salary: 'Rs. 120,000/mo', location: 'Remote', type: 'remote', url: jobBoards[1] },
+                { title: 'AI Content Writer', company: 'Freelancer.com', salary: 'Rs. 80,000/mo', location: 'Remote', type: 'remote', url: jobBoards[2] },
+                { title: 'ML Engineer', company: 'LinkedIn Jobs', salary: 'Rs. 200,000/mo', location: 'Hybrid', type: 'onsite', url: jobBoards[3] },
+                { title: 'AI Developer', company: 'Indeed Pakistan', salary: 'Rs. 180,000/mo', location: 'Karachi', type: 'onsite', url: jobBoards[4] },
+                { title: 'Remote AI Specialist', company: 'Remote.co', salary: 'Rs. 150,000/mo', location: 'Remote', type: 'remote', url: jobBoards[5] },
+                { title: 'Data Scientist', company: 'Glassdoor', salary: 'Rs. 220,000/mo', location: 'Lahore', type: 'onsite', url: jobBoards[6] },
+                { title: 'AI Startup Role', company: 'AngelList', salary: 'Rs. 160,000/mo', location: 'Remote', type: 'remote', url: jobBoards[7] }
             ];
             
             for (let i = 0; i < 50; i++) {
                 const base = jobs[i % jobs.length];
                 allData.jobs.push({
                     ...base,
-                    title: `${base.title} ${i > 4 ? '- Position ' + (i-4) : ''}`.trim(),
-                    company: `${base.company} ${i > 4 ? 'Branch ' + (i-4) : ''}`.trim()
+                    title: `${base.title} ${i > 7 ? '- Opening ' + (i-7) : ''}`.trim()
                 });
             }
         }
 
-        // Generate Prompts Data
+        // Generate Prompts Data - NO LINKS NEEDED (Copy functionality)
         function generatePrompts() {
             const prompts = [
-                { title: 'Blog Post Generator', prompt: 'Write a 1000-word SEO blog about [topic] with H2 headings', category: 'Writing' },
-                { title: 'Social Media Caption', prompt: 'Create 5 engaging Instagram captions for [product/service]', category: 'Marketing' },
-                { title: 'Email Template', prompt: 'Write a professional email for [purpose] to [recipient]', category: 'Business' },
-                { title: 'Product Description', prompt: 'Create compelling product description for [item] highlighting benefits', category: 'E-commerce' },
-                { title: 'YouTube Script', prompt: 'Write engaging YouTube video script about [topic] for 10 minutes', category: 'Video' }
+                { title: 'Blog Post Generator', prompt: 'Write a 1000-word SEO blog about [topic] with H2 headings, meta description, and keyword optimization', category: 'Writing' },
+                { title: 'Social Media Caption', prompt: 'Create 5 engaging Instagram captions for [product/service] with emojis and hashtags', category: 'Marketing' },
+                { title: 'Email Template', prompt: 'Write a professional email for [purpose] to [recipient] with subject line and call-to-action', category: 'Business' },
+                { title: 'Product Description', prompt: 'Create compelling product description for [item] highlighting benefits, features, and unique selling points', category: 'E-commerce' },
+                { title: 'YouTube Script', prompt: 'Write engaging YouTube video script about [topic] for 10 minutes with intro, main points, and outro', category: 'Video' },
+                { title: 'LinkedIn Post', prompt: 'Create professional LinkedIn post about [topic] with industry insights and engagement hooks', category: 'Professional' },
+                { title: 'Ad Copy', prompt: 'Write persuasive Facebook ad copy for [product] with headline, body text, and CTA', category: 'Advertising' },
+                { title: 'SEO Meta Tags', prompt: 'Generate SEO-optimized title tag, meta description, and H1 for [webpage topic]', category: 'SEO' }
             ];
             
             for (let i = 0; i < 100; i++) {
                 const base = prompts[i % prompts.length];
                 allData.prompts.push({
                     ...base,
-                    title: `${base.title} ${i > 4 ? 'v' + (i-4) : ''}`.trim()
+                    title: `${base.title} ${i > 7 ? 'v' + (i-7) : ''}`.trim()
                 });
             }
         }
 
-        // Generate Courses Data
+        // Generate Courses Data - REAL LINKS!
         function generateCourses() {
             allData.courses = [
-                { title: 'ChatGPT Mastery Course', desc: 'Complete guide to ChatGPT', price: 'Free', url: 'https://courses.example.com/1?ref=aihubpk' },
-                { title: 'Prompt Engineering 101', desc: 'Learn prompt writing', price: 'Free', url: 'https://courses.example.com/2?ref=aihubpk' },
-                { title: 'AI for Business', desc: 'Use AI in your business', price: 'Free', url: 'https://courses.example.com/3?ref=aihubpk' },
-                { title: 'Midjourney Masterclass', desc: 'Create stunning AI art', price: 'Free', url: 'https://courses.example.com/4?ref=aihubpk' },
-                { title: 'AI Freelancing Guide', desc: 'Earn with AI skills', price: 'Free', url: 'https://courses.example.com/5?ref=aihubpk' },
-                { title: 'Machine Learning Basics', desc: 'Introduction to ML', price: 'Free', url: 'https://courses.example.com/6?ref=aihubpk' }
+                { title: 'ChatGPT Mastery Course', desc: 'Complete guide to ChatGPT', price: 'Free', url: 'https://www.youtube.com/results?search_query=chatgpt+course+free&ref=aihubpk' },
+                { title: 'Prompt Engineering 101', desc: 'Learn prompt writing', price: 'Free', url: 'https://www.coursera.org/learn/prompt-engineering?ref=aihubpk' },
+                { title: 'AI for Business', desc: 'Use AI in your business', price: 'Free', url: 'https://www.udemy.com/topic/artificial-intelligence/?price=price-free&ref=aihubpk' },
+                { title: 'Midjourney Masterclass', desc: 'Create stunning AI art', price: 'Free', url: 'https://www.youtube.com/results?search_query=midjourney+tutorial&ref=aihubpk' },
+                { title: 'AI Freelancing Guide', desc: 'Earn with AI skills', price: 'Free', url: 'https://www.skillshare.com/browse/artificial-intelligence?ref=aihubpk' },
+                { title: 'Machine Learning Basics', desc: 'Introduction to ML', price: 'Free', url: 'https://www.edx.org/learn/machine-learning?ref=aihubpk' },
+                { title: 'Deep Learning Specialization', desc: 'Advanced neural networks', price: 'Free Audit', url: 'https://www.coursera.org/specializations/deep-learning?ref=aihubpk' },
+                { title: 'AI Image Generation', desc: 'Master DALL-E & Stable Diffusion', price: 'Free', url: 'https://www.youtube.com/results?search_query=ai+image+generation+course&ref=aihubpk' },
+                { title: 'Python for AI', desc: 'Programming for AI/ML', price: 'Free', url: 'https://www.codecademy.com/learn/intro-to-ai?ref=aihubpk' },
+                { title: 'AI Ethics & Safety', desc: 'Responsible AI development', price: 'Free', url: 'https://www.futurelearn.com/courses/artificial-intelligence?ref=aihubpk' }
             ];
         }
 
         // Filter and Search Functions
         function filterAndSearch(dataArray, filterType, searchTerm, typeKey = 'type', locationKey = null) {
             return dataArray.filter(item => {
-                // Type filter
                 const typeMatch = filterType === 'all' || 
                     (locationKey && item[locationKey] === filterType) ||
                     (!locationKey && item[typeKey] === filterType) ||
                     (filterType === 'freemium' && item[typeKey] === 'freemium');
                 
-                // Search filter
                 const searchMatch = !searchTerm || 
                     item.name?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                     item.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -711,7 +729,7 @@
                         <p>${prompt.prompt}</p>
                         <span class="pricing-tag">${prompt.category}</span>
                     </div>
-                    <button onclick="copyPrompt('${prompt.prompt.replace(/'/g, "\\'")}')" class="tool-badge badge-free">COPY</button>
+                    <button onclick="copyPrompt('${prompt.prompt.replace(/'/g, "\\'")}')" class="tool-badge badge-free" style="cursor: pointer; border: none;">COPY</button>
                 </div>
             `).join('');
             
@@ -753,7 +771,7 @@
         // Copy Prompt Function
         function copyPrompt(text) {
             navigator.clipboard.writeText(text);
-            alert('Prompt copied to clipboard!');
+            alert('✅ Prompt copied to clipboard!');
         }
 
         // Event Listeners for Filters
@@ -762,14 +780,11 @@
                 const category = this.dataset.category;
                 const filter = this.dataset.filter;
                 
-                // Update active state
                 this.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 
-                // Update filter state
                 filterState[category].type = filter;
                 
-                // Reset and re-render
                 if (category === 'image') {
                     displayState.imageTools.shown = 15;
                     renderImageTools();
@@ -791,7 +806,6 @@
                 
                 filterState[category].search = searchTerm;
                 
-                // Reset and re-render
                 if (category === 'image') {
                     displayState.imageTools.shown = 15;
                     renderImageTools();
