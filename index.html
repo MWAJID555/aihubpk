@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hub Pakistan - Your Complete AI Ecosystem</title>
+    <meta name="description" content="Pakistan's premier AI tools directory, news, prompts library, jobs board, and learning hub. Discover the best AI tools and resources.">
+    <meta name="keywords" content="AI tools Pakistan, artificial intelligence, AI news, AI prompts, AI jobs, AI learning, ChatGPT, Midjourney">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: 2rem;
+            padding: 3rem 0;
+        }
+        
+        .section {
+            padding: 3rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .card-link {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .card-link:hover {
+            color: #764ba2;
+        }
+        
+        /* Tools Section */
+        .tools-category {
+            margin-bottom: 3rem;
+        }
+        
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+        }
+        
+        .tool-item {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .tool-item:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .tool-info h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .tool-info p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .tool-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .badge-free {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .badge-paid {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .badge-freemium {
+            background: #2196f3;
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #667eea;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tool-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+        }
+        
+        /* Search Bar */
+        .search-container {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .search-bar {
+            width: 100%;
+            max-width: 600px;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar:focus {
+            border-color: #667eea;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🤖 AI Hub PK</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#tools">AI Tools</a></li>
+                    <li><a href="#news">News</a></li>
+                    <li><a href="#prompts">Prompts</a></li>
+                    <li><a href="#jobs">Jobs</a></li>
+                    <li><a href="#learning">Learning</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>🚀 AI Hub Pakistan</h1>
+            <p>Your Complete AI Ecosystem - Tools, News, Prompts, Jobs & Learning</p>
+            <a href="#tools" class="cta-button">Explore AI Tools</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Stats Section -->
+        <section class="section">
+            <div class="container">
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">200+</div>
+                        <div class="stat-label">AI Tools</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Prompts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Jobs</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Courses</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">What We Offer</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">🛠️</div>
+                        <h3>AI Tools Directory</h3>
+                        <p>Discover 200+ AI tools for image generation, writing, coding, video editing, and more. Compare features and pricing.</p>
+                        <a href="#tools" class="card-link">Browse Tools →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📰</div>
+                        <h3>AI News & Updates</h3>
+                        <p>Stay updated with latest AI developments, model releases, and industry trends from around the world.</p>
+                        <a href="#news" class="card-link">Read News →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💡</div>
+                        <h3>Prompts Library</h3>
+                        <p>Access 500+ ready-to-use prompts for ChatGPT, Midjourney, and other AI tools. Copy and use instantly.</p>
+                        <a href="#prompts" class="card-link">Get Prompts →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💼</div>
+                        <h3>AI Jobs Board</h3>
+                        <p>Find AI-related jobs and freelance opportunities. From prompt engineering to ML development.</p>
+                        <a href="#jobs" class="card-link">Find Jobs →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h3>Learning Hub</h3>
+                        <p>Free courses, tutorials in Urdu/English, roadmaps, and certifications to master AI skills.</p>
+                        <a href="#learning" class="card-link">Start Learning →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🇵🇰</div>
+                        <h3>Pakistan Focused</h3>
+                        <p>Pricing in PKR, Pakistani payment methods, Urdu content, and local use cases for businesses.</p>
+                        <a href="#" class="card-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Tools Section -->
+        <section class="section" id="tools">
+            <div class="container">
+                <h2 class="section-title">🛠️ AI Tools Directory</h2>
+                
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search AI tools...">
+                </div>
+
+                <!-- Image Generation Tools -->
+                <div class="tools-category">
+                    <h3 class="category-title">🎨 Image Generation</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Midjourney</h4>
+                            <p>Create stunning AI-generated images from text prompts. Best for artistic and creative visuals.</p>
+                        </div>
+                        <span class="tool-badge badge-paid">Paid - $10/mo</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>DALL-E 3</h4>
+                            <p>OpenAI's image generator with exceptional quality and prompt understanding.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Stable Diffusion</h4>
+                            <p>Open-source image generation. Run locally or use online platforms.</p>
+                        </div>
+                        <span class="tool-badge badge-free">Free</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Leonardo AI</h4>
+                            <p>Game assets and creative content generation with fine-tuned models.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                </div>
+
+                <!-- Writing Tools -->
+                <div class="tools-category">
+                    <h3 class="category-title">✍️ Writing & Content</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>ChatGPT</h4>
+                            <p>Conversational AI for writing, coding, analysis, and more. Most versatile AI tool.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Claude</h4>
+                            <p>Anthropic's AI assistant. Excellent for long-form content and analysis.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Jasper AI</h4>
+                            <p>Marketing-focused AI writer for blogs, ads, and social media content.</p>
+                        </div>
+                        <span class="tool-badge badge-paid">Paid - $49/mo</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Copy.ai</h4>
+                            <p>Generate marketing copy, product descriptions, and social media posts.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                </div>
+
+                <!-- Video Tools -->
+                <div class="tools-category">
+                    <h3 class="category-title">🎥 Video Generation</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Runway ML</h4>
+                            <p>AI video editing, generation, and effects. Professional-grade tools.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Synthesia</h4>
+                            <p>Create AI avatar videos from text. Perfect for training and marketing videos.</p>
+                        </div>
+                        <span class="tool-badge badge-paid">Paid - $30/mo</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Pictory</h4>
+                            <p>Turn scripts and articles into engaging videos automatically.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                </div>
+
+                <!-- Voice Tools -->
+                <div class="tools-category">
+                    <h3 class="category-title">🎙️ Voice & Audio</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>ElevenLabs</h4>
+                            <p>Realistic AI voice generation and cloning. Multiple languages supported.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Murf AI</h4>
+                            <p>Professional voiceovers for videos, presentations, and podcasts.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                </div>
+
+                <!-- Code Tools -->
+                <div class="tools-category">
+                    <h3 class="category-title">💻 Coding & Development</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>GitHub Copilot</h4>
+                            <p>AI pair programmer. Code suggestions and completions in your IDE.</p>
+                        </div>
+                        <span class="tool-badge badge-paid">Paid - $10/mo</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Cursor</h4>
+                            <p>AI-powered code editor. Built for pair programming with AI.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Replit AI</h4>
+                            <p>Code, collaborate, and deploy with AI assistance in the browser.</p>
+                        </div>
+                        <span class="tool-badge badge-freemium">Freemium</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="section" id="news">
+            <div class="container">
+                <h2 class="section-title">📰 Latest AI News</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>🚀 GPT-5 Development Underway</h3>
+                        <p>OpenAI confirms work on next-generation language model with enhanced reasoning capabilities.</p>
+                        <small style="color: #999;">2 days ago</small>
+                    </div>
+                    <div class="card">
+                        <h3>🎨 Midjourney V7 Released</h3>
+                        <p>New version brings photorealistic quality and better prompt understanding.</p>
+                        <small style="color: #999;">5 days ago</small>
+                    </div>
+                    <div class="card">
+                        <h3>💼 AI Jobs Surge in Pakistan</h3>
+                        <p>Demand for AI skills grows 300% in Pakistani job market this year.</p>
+                        <small style="color: #999;">1 week ago</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prompts Section -->
+        <section class="section" id="prompts">
+            <div class="container">
+                <h2 class="section-title">💡 Popular Prompts</h2>
+                <div class="tools-category">
+                    <h3 class="category-title">ChatGPT Prompts</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Business Plan Generator</h4>
+                            <p>"Create a detailed business plan for [your business idea] including market analysis, revenue model, and 5-year projections."</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Social Media Content Calendar</h4>
+                            <p>"Generate a 30-day social media content calendar for [your niche] with post ideas, captions, and hashtags."</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Email Marketing Campaign</h4>
+                            <p>"Write a 5-email welcome sequence for [your product/service] that converts subscribers into customers."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tools-category">
+                    <h3 class="category-title">Midjourney Prompts</h3>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Professional Headshot</h4>
+                            <p>"Professional corporate headshot, business attire, neutral background, studio lighting, high resolution --ar 1:1 --v 6"</p>
+                        </div>
+                    </div>
+                    <div class="tool-item">
+                        <div class="tool-info">
+                            <h4>Product Photography</h4>
+                            <p>"Product photography of [product], white background, professional lighting, commercial quality, 8k --ar 4:5"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Section -->
+        <section class="section" id="jobs">
+            <div class="container">
+                <h2 class="section-title">💼 AI Jobs & Opportunities</h2>
+                <div class="tool-item">
+                    <div class="tool-info">
+                        <h4>Prompt Engineer - Remote</h4>
+                        <p>Create and optimize prompts for AI models. $50-100/hour | Upwork</p>
+                    </div>
+                    <span class="tool-badge badge-free">Freelance</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-info">
+                        <h4>AI Content Writer - Pakistan</h4>
+                        <p>Write AI-assisted content for blogs and websites. PKR 30-50k/month</p>
+                    </div>
+                    <span class="tool-badge badge-paid">Full-time</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-info">
+                        <h4>ChatGPT Consultant</h4>
+                        <p>Help businesses implement AI solutions. $40-80/hour | Fiverr</p>
+                    </div>
+                    <span class="tool-badge badge-free">Freelance</span>
+                </div>
+                <div class="tool-item">
+                    <div class="tool-info">
+                        <h4>AI Image Designer</h4>
+                        <p>Create AI-generated images for clients. PKR 20-40k/month</p>
+                    </div>
+                    <span class="tool-badge badge-free">Part-time</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Section -->
+        <section class="section" id="learning">
+            <div class="container">
+                <h2 class="section-title">📚 Learning Resources</h2>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-icon">🎓</div>
+                        <h3>AI Fundamentals</h3>
+                        <p>Free course covering basics of AI, machine learning, and neural networks. Perfect for beginners.</p>
+                        <a href="#" class="card-link">Start Course →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🤖</div>
+                        <h3>Prompt Engineering Masterclass</h3>
+                        <p>Learn to write effective prompts for ChatGPT, Midjourney, and other AI tools.</p>
+                        <a href="#" class="card-link">Enroll Now →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">💰</div>
+                        <h3>AI Freelancing Guide (Urdu)</h3>
+                        <p>Complete guide to earning with AI tools on Upwork and Fiverr. In Urdu language.</p>
+                        <a href="#" class="card-link">Watch Now →</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎨</div>
+                        <h3>AI Art & Design</h3>
+                        <p>Master Midjourney, DALL-E, and Stable Diffusion for professional design work.</p>
+                        <a href="#" class="card-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; margin: 3rem 0;">
+            <div class="container" style="text-align: center; color: white; padding: 3rem 0;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Ready to Explore AI?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.95;">Join thousands of Pakistanis leveraging AI for business and creativity</p>
+                <a href="#tools" class="cta-button">Get Started Free</a>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#tools">AI Tools</a>
+                <a href="#news">News</a>
+                <a href="#prompts">Prompts</a>
+                <a href="#jobs">Jobs</a>
+                <a href="#learning">Learning</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+            <p>&copy; 2025 AI Hub Pakistan. All rights reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.8;">Made with ❤️ for Pakistani AI Enthusiasts</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Search functionality
+        const searchBar = document.querySelector('.search-bar');
+        if (searchBar) {
+            searchBar.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const toolItems = document.querySelectorAll('.tool-item');
+                
+                toolItems.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        item.style.display = 'flex';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
